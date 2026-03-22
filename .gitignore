@@ -1,0 +1,186 @@
+# Unity built-in shader files
+Always included in a Unity build, regardless of build settings
+[Il2CppCompileOperation]
+[Il2CppGameAssembly]
+
+# Unity generated files and folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+
+# Rider
+.idea/
+*.csproj
+*.sln
+*.sln.DotSettings
+*.sln.DotSettings.user
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Visual Studio cache files
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# MonoDevelop monobuild
+*.pidb
+*.userprefs
+*.usertasks
+
+# Unity3D meta files
+*.meta
+
+# Unity3D Asset meta files
+*.unity3d
+*.asset
+
+# Unity3D scene files
+*.scene
+
+# Unity3D animation files
+*.anim
+
+# Unity3D prefab files
+*.prefab
+
+# Unity3D material files
+*.mat
+
+# Unity3D texture files
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.psd
+*.tif
+*.tiff
+
+# Unity3D audio files
+*.wav
+*.mp3
+*.ogg
+*.aiff
+
+# Unity3D video files
+*.mov
+*.mp4
+*.avi
+
+# Unity3D script files
+*.cs
+
+# Unity3D shader files
+*.shader
+*.cginc
+
+# Unity3D compute shader files
+*.compute
+
+# Unity3D physics files
+*.physicMaterial
+*.physicsMaterial2D
+
+# Unity3D font files
+*.ttf
+*.otf
+*.fontsettings
+
+# Unity3D GUI skin files
+*.guiskin
+
+# Unity3D lightmap files
+*.exr
+
+# Unity3D render texture files
+*.rendertexture
+
+# Unity3D cubemap files
+*.cubemap
+
+# Unity3D flare files
+*.flare
+
+# Unity3D lens flare files
+*.lensflare
+
+# Unity3D terrain files
+*.terrain
+
+# Unity3D tree files
+*.tree
+
+# Unity3D particle system files
+*.part
+
+# Unity3D animator controller files
+*.controller
+
+# Unity3D mask files
+*.mask
+
+# Unity3D avatar files
+*.avatar
+
+# Unity3D override controller files
+*.overrideController
+
+# Unity3D timeline files
+*.playable
+
+# Unity3D input system files
+*.inputactions
+
+# Package Manager cache
+Packages/com.unity.package-manager-ui/Editor/DefaultResources/package-cache/
+
+# Addressables cache
+[AddressableAssetsData]/
+
+# Unity Cloud Build
+.cloud/
+
+# Unity Analytics
+analytics/
+
+# Unity Collaborate
+.collab/
+
+# Unity Hub
+Unity Hub/
+
+# Unity Test Runner
+TestResults/
+
+# Unity Documentation
+Documentation/
+
+# Unity Editor
+Editor/
+
+# Unity Player
+Player/
+
+# Unity StreamingAssets
+StreamingAssets/
+
+# Unity Plugins
+Plugins/
+
+# Unity Resources
+Resources/

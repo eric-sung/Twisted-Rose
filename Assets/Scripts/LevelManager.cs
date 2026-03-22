@@ -81,7 +81,7 @@ public class LevelManager : MonoBehaviour
             SoundManager.instance.newPoleButton.transform.GetChild(2).gameObject.SetActive(true);
         }
 
-        CanvaslevelNumberText.text = "Level " + PlayerPrefs.GetInt("levelnumber", 1).ToString();
+        CanvaslevelNumberText.text = "关卡 " + PlayerPrefs.GetInt("levelnumber", 1).ToString();
         if (GAScript.Instance) GAScript.Instance.LevelStart(PlayerPrefs.GetInt("levelnumber", 1).ToString());
         //CanvaslevelNumberText.text = "Level " + (PlayerPrefs.GetInt(PlayerPrefsManager.Level,1) + 1).ToString();
     }
