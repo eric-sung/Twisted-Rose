@@ -42,7 +42,7 @@ namespace LevelCreator
         public List<RingConfig> rings = new List<RingConfig>();
 
         [Header("杆子属性")]
-        public int poleCapacity = 4; // 杆子容量（ChildPolePos数量）
+        public int poleCapacity = 5; // 杆子容量（ChildPolePos数量）
 
         [Header("阻塞设置")]
         public bool isBlocked = false;

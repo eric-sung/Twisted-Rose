@@ -62,6 +62,8 @@ A comprehensive Unity Editor tool for visual level creation. Access via `Tools >
 **Key Components:**
 - **LevelCreatorWindow.cs** - Main editor window with GUI
 - **LevelConfig.cs** - ScriptableObject storing level configuration
+  - Supports 4 layout modes: SingleRow, Grid, Circle, Arc
+  - Auto-layout parameters: spacing, rowSpacing, gridColumns, circleRadius
 - **PoleConfiguration.cs** - Per-pole configuration data
 - **RingConfig.cs** - Per-ring configuration data
 - **LevelGenerator.cs** - Generates Unity scenes from configurations
@@ -69,6 +71,8 @@ A comprehensive Unity Editor tool for visual level creation. Access via `Tools >
 - **LevelDifficultyEvaluator.cs** - Calculates difficulty ratings (1-6 stars)
 - **LevelConfigValidator.cs** - Validates level configurations
 - **PolePreviewRenderer.cs** - 3D preview in editor window
+- **PoleAutoLayoutTool.cs** - Automatic pole layout and puzzle generation
+- **SceneImporter.cs** - Imports existing scenes into LevelConfig
 
 **First-Time Setup:**
 1. Open Unity Editor
@@ -84,14 +88,34 @@ A comprehensive Unity Editor tool for visual level creation. Access via `Tools >
 - Save/load level configurations
 - One-click scene generation
 - Automatic Build Settings integration
+- **Auto-layout system** - 4 layout modes (SingleRow, Grid, Circle, Arc)
+- **Quick puzzle generation** - Auto-generate solvable levels with specified difficulty
+- **Scene import** - Reverse-engineer existing scenes into configurations
 
 **Workflow:**
+**Method A - Auto-Layout (Recommended for new levels):**
+1. Choose layout mode (SingleRow/Grid/Circle/Arc)
+2. Click quick generation buttons or specify pole count
+3. Auto-generated poles are positioned automatically
+4. Add rings to poles with color selection
+5. Preview in 3D
+6. Validate configuration
+7. Generate Unity scene file
+
+**Method B - Manual Layout:**
 1. Configure level settings (name, path, features)
-2. Add poles and set positions
+2. Add poles individually and set positions
 3. Add rings to poles with color selection
 4. Preview in 3D
 5. Validate configuration
 6. Generate Unity scene file
+
+**Method C - Import Existing Scene:**
+1. Click "从场景导入" or use `Tools > Nut And Bolt > 从场景导入配置`
+2. Select existing `.unity` scene file
+3. Configuration is automatically loaded
+4. Modify as needed
+5. Regenerate scene file
 
 ### Supporting Scripts
 

@@ -28,6 +28,50 @@ namespace LevelCreator
             window.minSize = new Vector2(500, 600);
         }
 
+        [MenuItem("Tools/Nut And Bolt/从场景导入配置")]
+        public static void ImportSceneMenuItem()
+        {
+            // 让用户选择要导入的场景文件
+            string scenePath = EditorUtility.OpenFilePanel("选择要导入的场景", "Assets/Scenes", "unity");
+            if (string.IsNullOrEmpty(scenePath))
+            {
+                return;
+            }
+
+            // 转换为相对路径
+            string relativePath = scenePath.Replace(Application.dataPath.Replace('/', '\\'), "Assets").Replace('\\', '/');
+
+            // 导入场景
+            LevelConfig config = SceneImporter.ImportFromScene(relativePath);
+
+            if (config == null)
+            {
+                EditorUtility.DisplayDialog("导入失败", "无法从场景导入配置。请检查场景是否包含有效的PoleScript对象。", "确定");
+                return;
+            }
+
+            // 保存配置文件
+            string assetPath = EditorUtility.SaveFilePanelInProject(
+                "保存导入的配置",
+                config.levelName + "_Config",
+                "asset",
+                "保存配置");
+
+            if (!string.IsNullOrEmpty(assetPath))
+            {
+                AssetDatabase.CreateAsset(config, assetPath);
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh();
+
+                if (EditorUtility.DisplayDialog("导入成功", $"配置已保存到:\n{assetPath}\n\n是否在编辑器中打开？", "打开", "关闭"))
+                {
+                    ShowWindow();
+                    var window = GetWindow<LevelCreatorWindow>("关卡编辑器");
+                    window.LoadConfigDirectly(config);
+                }
+            }
+        }
+
         private void OnEnable()
         {
             // 窗口启用时初始化
@@ -54,6 +98,25 @@ namespace LevelCreator
             currentConfig = ScriptableObject.CreateInstance<LevelConfig>();
             currentConfig.levelName = newSceneName;
             currentConfig.scenePath = scenePath;
+        }
+
+        /// <summary>
+        /// 直接加载配置（用于菜单导入）
+        /// </summary>
+        public void LoadConfigDirectly(LevelConfig config)
+        {
+            if (config == null)
+            {
+                Debug.LogError("配置为空，无法加载");
+                return;
+            }
+
+            currentConfig = config;
+            newSceneName = config.levelName;
+            scenePath = config.scenePath;
+            selectedPoleIndex = -1;
+
+            Debug.Log($"配置已加载: {config.levelName}");
         }
 
         private void OnGUI()
@@ -112,6 +175,11 @@ namespace LevelCreator
             if (GUILayout.Button("加载配置", GUILayout.Width(100)))
             {
                 LoadConfig();
+            }
+
+            if (GUILayout.Button("从场景导入", GUILayout.Width(100)))
+            {
+                ImportFromScene();
             }
 
             if (GUILayout.Button("生成关卡", GUILayout.Width(100)))
@@ -173,6 +241,136 @@ namespace LevelCreator
             currentConfig.autoAddToBuildSettings = EditorGUILayout.Toggle("自动添加到构建设置", currentConfig.autoAddToBuildSettings);
 
             EditorGUILayout.EndVertical();
+
+            EditorGUILayout.Space();
+
+            // 自动布局设置
+            DrawAutoLayoutSettings();
+        }
+
+        /// <summary>
+        /// 绘制自动布局设置
+        /// </summary>
+        private void DrawAutoLayoutSettings()
+        {
+            EditorGUILayout.LabelField("自动布局设置", EditorStyles.boldLabel);
+
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+
+            // 布局模式选择
+            currentConfig.layoutMode = (LevelConfig.LayoutMode)EditorGUILayout.EnumPopup("布局模式:", currentConfig.layoutMode);
+
+            EditorGUILayout.Space();
+
+            // 根据布局模式显示不同参数
+            switch (currentConfig.layoutMode)
+            {
+                case LevelConfig.LayoutMode.SingleRow:
+                    currentConfig.poleSpacing = EditorGUILayout.FloatField("杆子间距:", currentConfig.poleSpacing);
+                    currentConfig.layoutStartPosition = EditorGUILayout.Vector3Field("起始位置:", currentConfig.layoutStartPosition);
+                    break;
+
+                case LevelConfig.LayoutMode.Grid:
+                    currentConfig.gridColumns = EditorGUILayout.IntField("列数:", currentConfig.gridColumns);
+                    currentConfig.poleSpacing = EditorGUILayout.FloatField("列间距:", currentConfig.poleSpacing);
+                    currentConfig.rowSpacing = EditorGUILayout.FloatField("行间距:", currentConfig.rowSpacing);
+                    currentConfig.layoutStartPosition = EditorGUILayout.Vector3Field("起始位置:", currentConfig.layoutStartPosition);
+                    break;
+
+                case LevelConfig.LayoutMode.Circle:
+                    currentConfig.circleRadius = EditorGUILayout.FloatField("圆形半径:", currentConfig.circleRadius);
+                    currentConfig.layoutStartPosition = EditorGUILayout.Vector3Field("圆心位置:", currentConfig.layoutStartPosition);
+                    break;
+
+                case LevelConfig.LayoutMode.Arc:
+                    currentConfig.circleRadius = EditorGUILayout.FloatField("弧形半径:", currentConfig.circleRadius);
+                    currentConfig.layoutStartPosition = EditorGUILayout.Vector3Field("起始位置:", currentConfig.layoutStartPosition);
+                    break;
+            }
+
+            EditorGUILayout.Space();
+
+            // 快速生成按钮
+            DrawQuickGenerationButtons();
+
+            EditorGUILayout.EndVertical();
+        }
+
+        /// <summary>
+        /// 绘制快速生成按钮
+        /// </summary>
+        private void DrawQuickGenerationButtons()
+        {
+            EditorGUILayout.LabelField("快速生成杆子:", EditorStyles.boldLabel);
+
+            EditorGUILayout.BeginHorizontal();
+
+            // 生成杆子
+            if (GUILayout.Button("生成N个杆子"))
+            {
+                ShowPoleGenerationDialog();
+            }
+
+            // 应用布局
+            if (GUILayout.Button("应用布局"))
+            {
+                if (currentConfig.poles.Count > 0)
+                {
+                    currentConfig.ApplyAutoLayout();
+                    Debug.Log($"已应用 {currentConfig.layoutMode} 布局");
+                }
+                else
+                {
+                    EditorUtility.DisplayDialog("提示", "请先生成杆子", "确定");
+                }
+            }
+
+            EditorGUILayout.EndHorizontal();
+
+            // 谜题生成
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("自动生成谜题:", EditorStyles.boldLabel);
+
+            EditorGUILayout.BeginHorizontal();
+
+            if (GUILayout.Button("简单关卡"))
+            {
+                PoleAutoLayoutTool.GeneratePuzzleLayout(currentConfig, 8, 3, 1);
+                Repaint();
+            }
+
+            if (GUILayout.Button("中等关卡"))
+            {
+                PoleAutoLayoutTool.GeneratePuzzleLayout(currentConfig, 12, 4, 1);
+                Repaint();
+            }
+
+            if (GUILayout.Button("困难关卡"))
+            {
+                PoleAutoLayoutTool.GeneratePuzzleLayout(currentConfig, 18, 5, 2);
+                Repaint();
+            }
+
+            EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>
+        /// 显示杆子生成对话框
+        /// </summary>
+        private void ShowPoleGenerationDialog()
+        {
+            int poleCount = 4;
+            int poleCapacity = 4;
+
+            if (!EditorUtility.DisplayDialog("生成杆子",
+                $"将生成 {poleCount} 个杆子，每个容量 {poleCapacity}\n\n是否继续？\n\n提示:可以在代码中修改PoleAutoLayoutTool.ShowPoleGenerationDialog()来自定义数量",
+                "确定", "取消"))
+            {
+                return;
+            }
+
+            PoleAutoLayoutTool.GenerateAndLayoutPoles(currentConfig, poleCount, poleCapacity);
+            Repaint();
         }
 
         /// <summary>
@@ -605,6 +803,80 @@ namespace LevelCreator
             {
                 EditorSceneManager.OpenScene(sceneFilePath);
             }
+        }
+
+        /// <summary>
+        /// 从场景导入配置
+        /// </summary>
+        private void ImportFromScene()
+        {
+            // 让用户选择要导入的场景文件
+            string scenePath = EditorUtility.OpenFilePanel("选择要导入的场景", "Assets/Scenes", "unity");
+            if (string.IsNullOrEmpty(scenePath))
+            {
+                return;
+            }
+
+            // 转换为相对路径
+            string relativePath = scenePath.Replace(Application.dataPath.Replace('/', '\\'), "Assets").Replace('\\', '/');
+
+            // 保存当前场景（如果已修改）
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            {
+                return;
+            }
+
+            // 显示进度
+            EditorUtility.DisplayProgressBar("导入场景", "正在读取场景数据...", 0.5f);
+
+            // 导入场景
+            LevelConfig importedConfig = SceneImporter.ImportFromScene(relativePath);
+
+            EditorUtility.ClearProgressBar();
+
+            if (importedConfig == null)
+            {
+                EditorUtility.DisplayDialog("导入失败", "无法从场景导入配置。请检查场景是否包含有效的PoleScript对象。", "确定");
+                return;
+            }
+
+            // 询问是否保存配置文件
+            bool saveConfig = EditorUtility.DisplayDialog(
+                "导入成功",
+                $"成功从场景导入配置:\n" +
+                $"- 杆子数量: {importedConfig.poles.Count}\n" +
+                $"- 环总数: {importedConfig.GetTotalRingCount()}\n" +
+                $"- 颜色数量: {importedConfig.GetColorCount()}\n" +
+                $"- 隐藏环: {(importedConfig.useHiddenRings ? "是" : "否")}\n" +
+                $"- 阻塞杆子: {(importedConfig.useBlockedPoles ? "是" : "否")}\n\n" +
+                $"是否保存为配置文件？",
+                "保存", "直接加载到编辑器");
+
+            if (saveConfig)
+            {
+                // 保存配置文件
+                string assetPath = EditorUtility.SaveFilePanelInProject(
+                    "保存导入的配置",
+                    importedConfig.levelName + "_Config",
+                    "asset",
+                    "保存配置");
+
+                if (!string.IsNullOrEmpty(assetPath))
+                {
+                    AssetDatabase.CreateAsset(importedConfig, assetPath);
+                    AssetDatabase.SaveAssets();
+                    AssetDatabase.Refresh();
+                    Debug.Log($"配置已保存到: {assetPath}");
+                }
+            }
+
+            // 加载到编辑器
+            currentConfig = importedConfig;
+            newSceneName = currentConfig.levelName;
+            scenePath = currentConfig.scenePath;
+            selectedPoleIndex = -1;
+
+            Debug.Log($"配置已加载到编辑器，可以继续编辑");
         }
 
         /// <summary>
