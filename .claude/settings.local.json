@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find . -maxdepth 2 -type f -name *.md)",
+      "Bash(find . -name *.cs -type f)",
+      "Bash(find . -name *.json -type f)",
+      "Bash(find ./Assets -name *.cs -type f)",
+      "Bash(find ./Assets/Scripts -name *.cs -type f)",
+      "Bash(grep -r \"Editor\\\\|MenuItem\\\\|CustomEditor\" ./Assets/Scripts/ --include=*.cs)",
+      "Bash(grep -r \"Random\\\\|Generate\\\\|CreateLevel\" ./Assets/Scripts/ --include=*.cs)",
+      "Bash(find D:cursor-projectTwisted_RoseAssets -type d -name *Level*)"
+    ]
+  }
+}
