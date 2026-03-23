@@ -106,7 +106,7 @@ public class PoleScript : MonoBehaviour
         }
         if (hiidenRings)
         {
-            for (int i = 0; i < FilledPoleCount - 1; i++)
+            for (int i = 0; i < FilledPoleCount; i++)
             {
                 HideRings(Rings[i]);
             }

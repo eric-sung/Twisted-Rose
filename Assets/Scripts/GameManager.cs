@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     public int NumberOfColorCompleted = 0;
 
     public GameObject WinningCanvas;
-    public int NumberOfChildInPole = 4;
+    public int NumberOfChildInPole = 5;
 
     //public bool nextClick;
 

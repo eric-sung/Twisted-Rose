@@ -17,6 +17,7 @@ This is a Unity 2022.3.3f1 mobile puzzle game called "Nut And Bolt Sort". Player
   - Manages ring transfer operations
   - Controls winning conditions and confetti effects
   - Handles wave animations for completed poles
+  - Global state: `Upward` (ring selection state), `Training` mode, `hiidenRings` feature
 
 - **LevelManager.cs** - Scene and level progression:
   - Manages scene loading/transition between 40+ levels
@@ -31,6 +32,7 @@ This is a Unity 2022.3.3f1 mobile puzzle game called "Nut And Bolt Sort". Player
   - Ring transfer via `RingsSelected()` and `MoveRingsWithDelay()`
   - Winning condition check per pole
   - Blocked pole mechanic (rings can't move past block)
+  - Training mode feedback UI (Tick/Cross/Full objects)
 
 - **Ring_Movement.cs** - Ring animation and tweening:
   - `MoveRings()` - handles ring movement between poles with DOTween
@@ -53,6 +55,44 @@ This is a Unity 2022.3.3f1 mobile puzzle game called "Nut And Bolt Sort". Player
 - **GAScript.cs** - GameAnalytics integration:
   - Level start/complete/fail events tracking
 
+### Level Editor System (Assets/Scripts/Editor/)
+
+A comprehensive Unity Editor tool for visual level creation. Access via `Tools > Nut And Bolt > 关卡编辑器`.
+
+**Key Components:**
+- **LevelCreatorWindow.cs** - Main editor window with GUI
+- **LevelConfig.cs** - ScriptableObject storing level configuration
+- **PoleConfiguration.cs** - Per-pole configuration data
+- **RingConfig.cs** - Per-ring configuration data
+- **LevelGenerator.cs** - Generates Unity scenes from configurations
+- **PrefabReferences.cs** - Centralized prefab path configuration
+- **LevelDifficultyEvaluator.cs** - Calculates difficulty ratings (1-6 stars)
+- **LevelConfigValidator.cs** - Validates level configurations
+- **PolePreviewRenderer.cs** - 3D preview in editor window
+
+**First-Time Setup:**
+1. Open Unity Editor
+2. Menu: `Tools > Nut And Bolt > 初始化编辑器`
+3. Configure prefab paths in `Assets/Resources/LevelCreator/PrefabReferences`
+
+**Features:**
+- Visual pole and ring configuration
+- Support for hidden rings (question mark mechanic)
+- Support for blocked poles
+- Real-time 3D preview
+- Automatic difficulty evaluation
+- Save/load level configurations
+- One-click scene generation
+- Automatic Build Settings integration
+
+**Workflow:**
+1. Configure level settings (name, path, features)
+2. Add poles and set positions
+3. Add rings to poles with color selection
+4. Preview in 3D
+5. Validate configuration
+6. Generate Unity scene file
+
 ### Supporting Scripts
 
 - **SoundManager.cs** - Audio management with centralized sound clips
@@ -61,6 +101,8 @@ This is a Unity 2022.3.3f1 mobile puzzle game called "Nut And Bolt Sort". Player
 - **SkipButton.cs** - Level skip functionality
 - **TrainerScript.cs** - Tutorial system integration
 - **BlockScript.cs** - Blocked pole mechanic
+- **StartScreen.cs** - Main menu functionality
+- **ColliderSwitcherHelp.cs** - Collision management helper
 
 ## Development Workflow
 
@@ -84,7 +126,13 @@ Levels are named `Level 1.unity` through `Level 40.unity` plus `Special Level 1-
 
 ### Common Tasks
 
-**Adding a New Level:**
+**Creating Levels with the Editor (Recommended):**
+1. Open `Tools > Nut And Bolt > 关卡编辑器`
+2. Configure poles and rings visually
+3. Validate and generate scene
+4. Level is automatically added to Build Settings if enabled
+
+**Adding a New Level Manually:**
 1. Create new scene `Level N.unity`
 2. Add required GameObjects (LevelManager, GameManager, Poles, Rings)
 3. Add scene to Build Settings
@@ -128,6 +176,13 @@ Every ring transfer pushes a `GameObjectData` record to `TransferData.stackList`
 - `NewPole` - New pole power-up count
 - `UndoCount` - Undo power-up count
 
+### Level Editor Data Flow
+1. **LevelConfig** (ScriptableObject) stores configuration
+2. **PoleConfiguration** defines each pole's position, capacity, rings
+3. **RingConfig** defines ring color and hidden state
+4. **LevelGenerator.GenerateLevel()** creates Unity scene from config
+5. Prefabs loaded via **PrefabReferences** singleton
+
 ## Known Issues & Notes
 
 - Gameanalytics events track level progression (`LevelStart`, `LevelEnd`)
@@ -135,3 +190,4 @@ Every ring transfer pushes a `GameObjectData` record to `TransferData.stackList`
 - Hidden rings mechanic (`hiidenRings`) shows question marks until revealed
 - Blocked poles prevent rings above the block from moving
 - Training mode displays feedback UI (Tick/Cross/Full objects)
+- Level Editor requires prefab paths to be configured in `Assets/Resources/LevelCreator/PrefabReferences`
