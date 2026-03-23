@@ -35,7 +35,8 @@ namespace LevelCreator
                 }
 
                 // 3. 创建新场景
-                Scene newScene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+                Scene newScene = CreateSceneWithTemplate(config);
+
                 string scenePath = System.IO.Path.Combine(config.scenePath, config.levelName + ".unity").Replace("\\", "/");
 
                 // 确保目录存在
@@ -51,13 +52,16 @@ namespace LevelCreator
                 // 5. 实例化UI
                 CreateUI(config);
 
-                // 6. 实例化杆子和环
+                // 6. 创建环境对象（地面等）
+                CreateEnvironmentObjects(config);
+
+                // 7. 实例化杆子和环
                 List<GameObject> poles = CreatePolesAndRings(config);
 
-                // 7. 配置LevelManager
+                // 8. 配置LevelManager
                 ConfigureLevelManager(poles);
 
-                // 8. 配置GameManager
+                // 9. 配置GameManager
                 ConfigureGameManager(config, poles);
 
                 // 9. 处理阻塞杆子
@@ -341,6 +345,66 @@ namespace LevelCreator
                         Debug.Log($"阻塞设置完成: Pole {i} -> Pole {poleConfig.connectedPoleIndex}");
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// 创建场景（尝试使用模板，否则使用空场景）
+        /// </summary>
+        private static Scene CreateSceneWithTemplate(LevelConfig config)
+        {
+            // 尝试从现有场景复制设置
+            string templatePath = "Assets/Scenes/Level 1.unity";
+
+            if (System.IO.File.Exists(templatePath))
+            {
+                // 从模板场景打开
+                Scene templateScene = EditorSceneManager.OpenScene(templatePath, OpenSceneMode.Single);
+
+                // 清理杆子（保留其他对象）
+                GameObject[] allObjects = templateScene.GetRootGameObjects();
+                foreach (GameObject obj in allObjects)
+                {
+                    if (obj.name.StartsWith("Pole "))
+                    {
+                        GameObject.DestroyImmediate(obj);
+                    }
+                }
+
+                Debug.Log("使用Level 1作为模板场景");
+                return templateScene;
+            }
+            else
+            {
+                // 没有模板，使用空场景
+                Debug.LogWarning("未找到模板场景，使用空场景");
+                return EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            }
+        }
+
+        /// <summary>
+        /// 创建环境对象（地面等）
+        /// </summary>
+        private static void CreateEnvironmentObjects(LevelConfig config)
+        {
+            // 根据配置创建地面
+            if (config.createGroundPlane && GameObject.Find("Plane") == null)
+            {
+                // 创建地面
+                GameObject plane = GameObject.CreatePrimitive(PrimitiveType.Plane);
+                plane.name = "Plane";
+                plane.transform.position = Vector3.zero;
+                plane.transform.localScale = new Vector3(10f, 1f, 10f);
+
+                // 设置地面材质
+                Renderer planeRenderer = plane.GetComponent<Renderer>();
+                if (planeRenderer != null)
+                {
+                    planeRenderer.material = new Material(Shader.Find("Standard"));
+                    planeRenderer.material.color = new Color(0.5f, 0.5f, 0.5f);
+                }
+
+                Debug.Log("已创建地面");
             }
         }
 

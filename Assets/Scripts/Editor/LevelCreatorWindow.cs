@@ -238,6 +238,17 @@ namespace LevelCreator
             // 特殊功能复选框
             currentConfig.useHiddenRings = EditorGUILayout.Toggle("启用隐藏环", currentConfig.useHiddenRings);
             currentConfig.useBlockedPoles = EditorGUILayout.Toggle("启用阻塞杆子", currentConfig.useBlockedPoles);
+
+            EditorGUILayout.Space();
+
+            // 环境设置
+            EditorGUILayout.LabelField("环境设置:", EditorStyles.boldLabel);
+            currentConfig.createGroundPlane = EditorGUILayout.Toggle("创建地面", currentConfig.createGroundPlane);
+
+            EditorGUILayout.Space();
+
+            // 构建设置
+            EditorGUILayout.LabelField("构建设置:", EditorStyles.boldLabel);
             currentConfig.autoAddToBuildSettings = EditorGUILayout.Toggle("自动添加到构建设置", currentConfig.autoAddToBuildSettings);
 
             EditorGUILayout.EndVertical();

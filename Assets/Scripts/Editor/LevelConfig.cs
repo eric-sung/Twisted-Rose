@@ -27,6 +27,11 @@ namespace LevelCreator
         [Tooltip("是否启用阻塞杆子功能")]
         public bool useBlockedPoles = false;
 
+        [Header("环境设置")]
+        [Tooltip("是否创建地面")]
+        public bool createGroundPlane = true;
+
+        [Header("构建设置")]
         [Tooltip("是否自动添加到Build Settings")]
         public bool autoAddToBuildSettings = true;
 
@@ -139,6 +144,7 @@ namespace LevelCreator
             clone.scenePath = scenePath;
             clone.useHiddenRings = useHiddenRings;
             clone.useBlockedPoles = useBlockedPoles;
+            clone.createGroundPlane = createGroundPlane;
             clone.autoAddToBuildSettings = autoAddToBuildSettings;
             clone.layoutMode = layoutMode;
             clone.poleSpacing = poleSpacing;
@@ -264,6 +270,7 @@ namespace LevelCreator
             poles.Clear();
             useHiddenRings = false;
             useBlockedPoles = false;
+            createGroundPlane = true;
             autoAddToBuildSettings = true;
             layoutMode = LayoutMode.SingleRow;
             poleSpacing = 2f;
