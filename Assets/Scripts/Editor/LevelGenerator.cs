@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -261,7 +262,7 @@ namespace LevelCreator
 
             // 设置已填充位置数量
             poleScript.FilledPoleCount = poleConfig.rings.Count;
-            poleScript.NumberOfChildInPole = poleConfig.poleCapacity;
+            poleScript.PoleCount = poleConfig.poleCapacity;
         }
 
         /// <summary>

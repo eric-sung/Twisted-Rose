@@ -54,7 +54,7 @@ namespace LevelCreator
             for (int i = 0; i < poleConfig.rings.Count; i++)
             {
                 var ringConfig = poleConfig.rings[i];
-                GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Torus);
+                GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
                 ring.name = $"Ring {i}";
                 ring.transform.SetParent(previewObject.transform);
 
@@ -73,12 +73,12 @@ namespace LevelCreator
             }
 
             // 创建底座
-            GameObject base = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            base.name = "Base";
-            base.transform.SetParent(previewObject.transform);
-            base.transform.localPosition = new Vector3(0, -(poleConfig.poleCapacity * 0.15f) - 0.1f, 0);
-            base.transform.localScale = new Vector3(0.5f, 0.1f, 0.5f);
-            base.GetComponent<Renderer>().sharedMaterial = GetPreviewMaterial(new Color(0.4f, 0.3f, 0.2f));
+            GameObject baseObj = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            baseObj.name = "Base";
+            baseObj.transform.SetParent(previewObject.transform);
+            baseObj.transform.localPosition = new Vector3(0, -(poleConfig.poleCapacity * 0.15f) - 0.1f, 0);
+            baseObj.transform.localScale = new Vector3(0.5f, 0.1f, 0.5f);
+            baseObj.GetComponent<Renderer>().sharedMaterial = GetPreviewMaterial(new Color(0.4f, 0.3f, 0.2f));
         }
 
         /// <summary>
@@ -122,7 +122,7 @@ namespace LevelCreator
             if (previewUtility == null || previewObject == null)
             {
                 EditorGUI.DrawRect(rect, new Color(0.2f, 0.2f, 0.2f));
-                EditorGUI.LabelField(rect, "预览不可用", EditorStyles.centeredGreyTextLabel);
+                EditorGUI.LabelField(rect, "预览不可用", EditorStyles.centeredGreyMiniLabel);
                 return;
             }
 

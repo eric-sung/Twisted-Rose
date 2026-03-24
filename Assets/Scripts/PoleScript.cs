@@ -12,7 +12,7 @@ using UnityEditor.Rendering.BuiltIn;
 
 public class PoleScript : MonoBehaviour
 {
-    public int PoleCount;
+    public int PoleCount = 5;
     public int FilledPoleCount;
     public int NumberOfRingMoving = 0;
     public int numberOfPoleAvailable = 0;

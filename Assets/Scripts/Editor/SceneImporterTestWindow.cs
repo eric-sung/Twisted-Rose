@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using System.Linq;
 
 namespace LevelCreator
@@ -80,7 +81,7 @@ namespace LevelCreator
                     var pole = config.poles[i];
                     testResult += $"  Pole {i}: {pole.GetRingCount()}个环";
                     if (pole.isBlocked)
-                        testResult += $" [阻塞@{pole.blocked_index}]";
+                        testResult += $" [阻塞@{pole.blockedIndex}]";
                     testResult += "\n";
                 }
             }
