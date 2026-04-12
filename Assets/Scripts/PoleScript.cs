@@ -660,6 +660,16 @@ public class PoleScript : MonoBehaviour
                 TransferData.instance.RemoveTravalData();
                 StartCoroutine(GameManager.instance.WaveForSinglePole(this));
                 completed = true;
+
+                // 获取GameObject的Renderer组件
+                ParticleSystem renderer = Confetti.GetComponent<ParticleSystem>();
+                if (renderer != null)
+                {
+                    // 修改Material的颜色属性
+                    var renderMain = renderer.main;
+                    renderMain.startColor = Color.red; // 红色，完全不透明  
+                }
+
                 Confetti.SetActive(true);
                 StarAura.SetActive(true);
                 yield return new WaitForSeconds(.5f);

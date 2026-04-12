@@ -29,6 +29,9 @@ public class GameManager : MonoBehaviour
     public GameObject WinningCanvas;
     public int NumberOfChildInPole = 5;
 
+    // level confetti
+    public GameObject Confetti;
+
     //public bool nextClick;
 
     public bool Training = false;
@@ -142,7 +145,8 @@ public class GameManager : MonoBehaviour
             levelManager.ButtonsPanel.SetActive(false);
             levelManager.HomePanel.SetActive(false);
             yield return new WaitForSeconds(1f);
-            WaveAnimation();
+            // WaveAnimation();
+            WaveLevelAnimation();
 
             yield return new WaitForSeconds(2f);
             WinningCanvas.SetActive(true);
@@ -188,6 +192,13 @@ public class GameManager : MonoBehaviour
             //StartCoroutine(ColorChanging(children));
             poleScript.Confetti.SetActive(true);
         }
+    }
+
+    public void WaveLevelAnimation()
+    {
+        Debug.Log("level confetti start");
+        Confetti.SetActive(false);
+        Confetti.SetActive(true);
     }
 
     public IEnumerator ColorChanging(List<Transform> Children)
