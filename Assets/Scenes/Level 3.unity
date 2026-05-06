@@ -1949,6 +1949,7 @@ MonoBehaviour:
   NumberOfColorCompleted: 0
   WinningCanvas: {fileID: 880235165}
   NumberOfChildInPole: 5
+  Confetti: {fileID: 704262013}
   Training: 0
   FinishedPoleList: []
   hiidenRings: 1
@@ -2289,6 +2290,12 @@ PrefabInstance:
       addedObject: {fileID: 268716254}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b39b1144b70204e449f5027bd4204964, type: 3}
+--- !u!1 &704262013 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6405612791905456370, guid: b39b1144b70204e449f5027bd4204964,
+    type: 3}
+  m_PrefabInstance: {fileID: 704262012}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &717388117
 GameObject:
   m_ObjectHideFlags: 0

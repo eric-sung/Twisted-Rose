@@ -332,8 +332,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6405612791905456370, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
+      propertyPath: m_Layer
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6405612791905456370, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6406115001152123826, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_Layer
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6408382705550101214, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
@@ -368,7 +378,7 @@ PrefabInstance:
     - target: {fileID: 6494237926935975894, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
       propertyPath: looping
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6913154775926608110, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
@@ -2573,10 +2583,10 @@ SceneRoots:
   - {fileID: 692320626}
   - {fileID: 1605083769}
   - {fileID: 717388119}
-  - {fileID: 661893153}
   - {fileID: 100614911}
   - {fileID: 1458863801}
   - {fileID: 1039281660}
+  - {fileID: 661893153}
   - {fileID: 498516287}
   - {fileID: 662609737}
   - {fileID: 1483326977}
