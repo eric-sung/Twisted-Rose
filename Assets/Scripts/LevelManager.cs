@@ -149,10 +149,15 @@ public class LevelManager : MonoBehaviour
         }
         else
         {
-            if (ISManager.instance)
+            // if (ISManager.instance)
+            // {
+            //     ISManager.instance.adState = AdState.Undo;
+            //     ISManager.instance.ShowRewardedVideo();
+            // }
+            if (WXSDKScript.Instance)
             {
-                ISManager.instance.adState = AdState.Undo;
-                ISManager.instance.ShowRewardedVideo();
+                // weixin share
+                WXSDKScript.Instance.ShareGrouop(LevelManager.instance.CanvaslevelNumberText.text);
             }
         }
     }
@@ -356,10 +361,15 @@ public class LevelManager : MonoBehaviour
         {
             Debug.Log("no more pole to add");
             Vibration.Vibrate(30);
-            if (ISManager.instance)
+            // if (ISManager.instance)
+            // {
+            //     ISManager.instance.adState = AdState.Slot;
+            //     ISManager.instance.ShowRewardedVideo();
+            // }
+            if (WXSDKScript.Instance)
             {
-                ISManager.instance.adState = AdState.Slot;
-                ISManager.instance.ShowRewardedVideo();
+                // weixin share
+                WXSDKScript.Instance.ShareGrouop(LevelManager.instance.CanvaslevelNumberText.text);
             }
         }
     }

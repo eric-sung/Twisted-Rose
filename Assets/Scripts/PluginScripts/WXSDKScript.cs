@@ -38,7 +38,7 @@ public class WXSDKScript : MonoBehaviour
     {
         WX.CallJSFunction("wx", "shareAppMessageToGroup", new ShareAppMessageToGroupOption
         {
-            title = "群分享",
+            title = "实在过不去这关了，快来帮我",
         });
     }
 }
