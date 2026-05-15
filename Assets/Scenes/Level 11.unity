@@ -1949,7 +1949,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1285572126}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 177288950022222940, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
@@ -2000,6 +2000,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Color.r
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1677953532660896113, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 717388118}
+    - target: {fileID: 1677953532660896113, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadLevelMap
+      objectReference: {fileID: 0}
+    - target: {fileID: 1677953532660896113, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: LevelManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1677953532660896113, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 1991385741299580028, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
@@ -2205,6 +2225,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 7762371380990753821, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8803916950747491950, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
@@ -2554,11 +2579,7 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 4484613520528567923, guid: 046d63c6b5eb0b64a86743d0844978e4, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 7806280796806569967, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 894282744}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07, type: 3}
 --- !u!1 &747318368 stripped
@@ -2768,12 +2789,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc0bce456890c8348a5bf85ab5da49b3, type: 3}
---- !u!224 &894282744 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 2195445051236119693, guid: b39b1144b70204e449f5027bd4204964,
-    type: 3}
-  m_PrefabInstance: {fileID: 704262012}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &924320354 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5223190248412734668, guid: bc0bce456890c8348a5bf85ab5da49b3,
@@ -3885,12 +3900,6 @@ Transform:
 --- !u!1 &1285572123 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2313848057387357959, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07,
-    type: 3}
-  m_PrefabInstance: {fileID: 747318367}
-  m_PrefabAsset: {fileID: 0}
---- !u!4 &1285572126 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7806280796806569967, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07,
     type: 3}
   m_PrefabInstance: {fileID: 747318367}
   m_PrefabAsset: {fileID: 0}
@@ -6366,6 +6375,7 @@ SceneRoots:
   - {fileID: 692320626}
   - {fileID: 1605083769}
   - {fileID: 717388119}
+  - {fileID: 704262012}
   - {fileID: 747318367}
   - {fileID: 1087894437}
   - {fileID: 438954245}
