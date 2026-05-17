@@ -334,6 +334,7 @@ public class LevelManager : MonoBehaviour
                 }
                 else
                 {
+                    // 烟雾特效
                     children[activatedChildren].gameObject.SetActive(true);
                     PoleScript Lastpole = Poles[lastPoleIndex].GetComponent<PoleScript>();
                     Lastpole.PoleCount++;
@@ -344,7 +345,7 @@ public class LevelManager : MonoBehaviour
                     activatedChildren++;
                 }
             }
-
+            // 点击声音
             // NewPoleCount--;
             SetNewPoleCount(NewPoleCount - 1);
             SoundManager.instance.clickSound.PlayOneShot(SoundManager.instance.NewPoleSound);
@@ -440,10 +441,10 @@ public class LevelManager : MonoBehaviour
         Lastpole.PoleCount = 1;
         Lastpole.ChildPolePos.Clear(); // Clear the list if you need to start fresh
         Lastpole.ChildPolePos.Add(children[0].transform); // Add the transform of the first child
-        for (int i = 1; i <= children.Count - 1; i++)
-        {
-            children[i].gameObject.SetActive(false);
-        }
+        // for (int i = 1; i <= children.Count - 1; i++)
+        // {
+        //     children[i].gameObject.SetActive(false);
+        // }
 
         for (int i = 0; i <= Poles.Count - 1; i++)
         {

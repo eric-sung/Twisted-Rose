@@ -627,6 +627,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07, type: 3}
+--- !u!1 &294110797 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 107424160745348511, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07,
+    type: 3}
+  m_PrefabInstance: {fileID: 294110796}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &307310609 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6462690837371167562, guid: d37baf1225120204c922423674d777b9,
@@ -1397,6 +1403,7 @@ MonoBehaviour:
   NumberOfColorCompleted: 0
   WinningCanvas: {fileID: 880235165}
   NumberOfChildInPole: 5
+  Confetti: {fileID: 0}
   Training: 1
   FinishedPoleList: []
   hiidenRings: 0
@@ -1737,6 +1744,7 @@ MonoBehaviour:
   - {fileID: 794182440}
   - {fileID: 1547981893}
   - {fileID: 1257700864}
+  - {fileID: 294110797}
   NewPos:
   - {fileID: 1296761701}
   - {fileID: 1833335015}
@@ -3345,13 +3353,13 @@ Light:
   m_Type: 1
   m_Shape: 0
   m_Color: {r: 0.9622642, g: 0.9534962, b: 0.92958355, a: 1}
-  m_Intensity: 1.4
+  m_Intensity: 0.8
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize: 10
   m_Shadows:
-    m_Type: 1
+    m_Type: 0
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 0.45

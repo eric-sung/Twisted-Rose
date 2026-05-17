@@ -1071,6 +1071,12 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07, type: 3}
+--- !u!1 &294110797 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 107424160745348511, guid: 08ba4f8b1d0ab4ef3b065a36a34dfe07,
+    type: 3}
+  m_PrefabInstance: {fileID: 294110796}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &328277533 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1993174611360131955, guid: 76569968af537cd49a2382096785edb7,
@@ -2400,6 +2406,7 @@ MonoBehaviour:
   - {fileID: 794182440}
   - {fileID: 1547981893}
   - {fileID: 1257700864}
+  - {fileID: 294110797}
   NewPos:
   - {fileID: 1296761701}
   - {fileID: 1833335015}
