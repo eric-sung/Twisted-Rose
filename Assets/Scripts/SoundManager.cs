@@ -18,9 +18,9 @@ public class SoundManager : MonoBehaviour
     public GameObject ButtonsPanel;
     public GameObject settingPanel;
 
-    public Button soundButton;
+    public Toggle soundButton;
     public Sprite soundOnSprite;
-    public Button vibrationButton;
+    public Toggle vibrationButton;
     public Sprite vibrationOnSprite;
     public Text ReverseCount;
     public Text NewPoleCount;
@@ -52,8 +52,8 @@ public class SoundManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        soundOnSprite = soundButton.GetComponent<Image>().sprite;
-        vibrationOnSprite = vibrationButton.GetComponent<Image>().sprite;
+        // soundOnSprite = soundButton.GetComponent<Image>().sprite;
+        // vibrationOnSprite = vibrationButton.GetComponent<Image>().sprite;
         UpdateSoundButton();
         UpdateButtonState();
 
@@ -71,35 +71,37 @@ public class SoundManager : MonoBehaviour
         AudioListener.pause = !isSoundOn;
         PlayerPrefs.SetInt("isSoundOn", isVibrationOn ? 1 : 0);
         PlayerPrefs.Save();// Mute or unmute all audio
-        UpdateSoundButton();
+        // UpdateSoundButton();
 
 
     }
     private void UpdateSoundButton()
     {
+        soundButton.GetComponent<Toggle>().isOn = isSoundOn;
         if (isSoundOn)
         {
             // Sound is on, set soundOnSprite and full alpha
-            soundButton.image.sprite = soundOnSprite;
-            ChangeButtonColor(soundButton.image, Color.white, 1f); // Full opacity and white color
+            // soundButton.image.sprite = soundOnSprite;
+            // ChangeButtonColor(soundButton.image, Color.white, 1f); // Full opacity and white color
             
             // Change child images as well
-            foreach (Image childImage in soundButton.GetComponentsInChildren<Image>())
-            {
-                ChangeButtonColor(childImage, Color.white, 1f);
-            }
+            // foreach (Image childImage in soundButton.GetComponentsInChildren<Image>())
+            // {
+            //     ChangeButtonColor(childImage, Color.white, 1f);
+            // }
+            
         }
         else
         {
             // Sound is off, set soundOffSprite, lower alpha, and change color to gray
-            soundButton.image.sprite = soundOnSprite;
-            ChangeButtonColor(soundButton.image, Color.gray, 0.5f); // Half opacity and gray color
+            // soundButton.image.sprite = soundOnSprite;
+            // ChangeButtonColor(soundButton.image, Color.gray, 0.5f); // Half opacity and gray color
 
-            // Change child images as well
-            foreach (Image childImage in soundButton.GetComponentsInChildren<Image>())
-            {
-                ChangeButtonColor(childImage, Color.gray, 0.9f);
-            }
+            // // Change child images as well
+            // foreach (Image childImage in soundButton.GetComponentsInChildren<Image>())
+            // {
+            //     ChangeButtonColor(childImage, Color.gray, 0.9f);
+            // }
         }
     }
 
@@ -111,25 +113,26 @@ public class SoundManager : MonoBehaviour
         PlayerPrefs.SetInt("IsVibrationOn", isVibrationOn ? 1 : 0);
         PlayerPrefs.Save();
 
-        UpdateButtonState();
+        // UpdateButtonState();
 
     }
     private void UpdateButtonState()
     {
+        vibrationButton.GetComponent<Toggle>().isOn = isVibrationOn;
         if (isVibrationOn)
         {
             // Vibration is on, set vibrationOnSprite
-            vibrationButton.image.sprite = vibrationOnSprite;
-            ChangeButtonColor(vibrationButton.image, Color.white, 1f);
-            ChangeButtonColor(vibrationButton.transform.GetChild(0).GetComponent<Image>(), Color.white, 1f);
+            // vibrationButton.image.sprite = vibrationOnSprite;
+            // ChangeButtonColor(vibrationButton.image, Color.white, 1f);
+            // ChangeButtonColor(vibrationButton.transform.GetChild(0).GetComponent<Image>(), Color.white, 1f);
         
         }
         else
         {
             // Vibration is off, set vibrationOffSprite
-            vibrationButton.image.sprite = vibrationOnSprite;
-            ChangeButtonColor(vibrationButton.image, Color.gray, 0.85f);
-            ChangeButtonColor(vibrationButton.transform.GetChild(0).GetComponent<Image>(), Color.gray, 0.9f);
+            // vibrationButton.image.sprite = vibrationOnSprite;
+            // ChangeButtonColor(vibrationButton.image, Color.gray, 0.85f);
+            // ChangeButtonColor(vibrationButton.transform.GetChild(0).GetComponent<Image>(), Color.gray, 0.9f);
           
         }
 

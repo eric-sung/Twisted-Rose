@@ -686,7 +686,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.85}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -976,7 +976,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2059,14 +2059,14 @@ MonoBehaviour:
   RingFalling: {fileID: 5436765805837599324}
   winningSound: {fileID: 4359543557669374534}
   poleCompletedSound: {fileID: 6357079748056367891}
-  isSoundOn: 1
-  isVibrationOn: 1
+  isSoundOn: 0
+  isVibrationOn: 0
   CanvaslevelNumberText: {fileID: 1256968761454496780}
   ButtonsPanel: {fileID: 6247506900240906516}
   settingPanel: {fileID: 6682879134666614718}
-  soundButton: {fileID: 1225499913792570182}
+  soundButton: {fileID: 7345395743135586562}
   soundOnSprite: {fileID: 0}
-  vibrationButton: {fileID: 5887900910018525}
+  vibrationButton: {fileID: 5432404249499706703}
   vibrationOnSprite: {fileID: 0}
   ReverseCount: {fileID: 5560471190757725356}
   NewPoleCount: {fileID: 1144793071640058301}
@@ -2777,18 +2777,18 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: f67e7e9b1e65b445a8fb3547e18dc36b, type: 3}
-    m_FontSize: 56
+    m_FontSize: 72
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 5
-    m_MaxSize: 56
+    m_MaxSize: 72
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6E38\u620F\u8BBE\u7F6E"
+  m_Text: "\u8BBE\u7F6E"
 --- !u!1 &3280868975197330547
 GameObject:
   m_ObjectHideFlags: 0
@@ -5876,7 +5876,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.9}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
