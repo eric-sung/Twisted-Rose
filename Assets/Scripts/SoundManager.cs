@@ -20,8 +20,12 @@ public class SoundManager : MonoBehaviour
 
     public Toggle soundButton;
     public Sprite soundOnSprite;
+    public GameObject soundOnToggleImage; // Reference to the Image component of the sound toggle
+
     public Toggle vibrationButton;
     public Sprite vibrationOnSprite;
+    public GameObject vibrationOnToggleImage; // Reference to the Image component of the vibration toggle
+
     public Text ReverseCount;
     public Text NewPoleCount;
 
@@ -71,13 +75,14 @@ public class SoundManager : MonoBehaviour
         AudioListener.pause = !isSoundOn;
         PlayerPrefs.SetInt("isSoundOn", isVibrationOn ? 1 : 0);
         PlayerPrefs.Save();// Mute or unmute all audio
-        // UpdateSoundButton();
+        UpdateSoundButton();
+        Debug.Log("Sound toggled: " + isSoundOn);
 
 
     }
     private void UpdateSoundButton()
     {
-        soundButton.GetComponent<Toggle>().isOn = isSoundOn;
+        // soundButton.GetComponent<Toggle>().isOn = isSoundOn;
         if (isSoundOn)
         {
             // Sound is on, set soundOnSprite and full alpha
@@ -89,7 +94,7 @@ public class SoundManager : MonoBehaviour
             // {
             //     ChangeButtonColor(childImage, Color.white, 1f);
             // }
-            
+            soundOnToggleImage.active = true;
         }
         else
         {
@@ -102,6 +107,7 @@ public class SoundManager : MonoBehaviour
             // {
             //     ChangeButtonColor(childImage, Color.gray, 0.9f);
             // }
+            soundOnToggleImage.active = false;
         }
     }
 
@@ -113,19 +119,20 @@ public class SoundManager : MonoBehaviour
         PlayerPrefs.SetInt("IsVibrationOn", isVibrationOn ? 1 : 0);
         PlayerPrefs.Save();
 
-        // UpdateButtonState();
+        UpdateButtonState();
+        Debug.Log("Vibration toggled: " + isVibrationOn);
 
     }
     private void UpdateButtonState()
     {
-        vibrationButton.GetComponent<Toggle>().isOn = isVibrationOn;
+        // vibrationButton.GetComponent<Toggle>().isOn = isVibrationOn;
         if (isVibrationOn)
         {
             // Vibration is on, set vibrationOnSprite
             // vibrationButton.image.sprite = vibrationOnSprite;
             // ChangeButtonColor(vibrationButton.image, Color.white, 1f);
             // ChangeButtonColor(vibrationButton.transform.GetChild(0).GetComponent<Image>(), Color.white, 1f);
-        
+            vibrationOnToggleImage.active = true;
         }
         else
         {
@@ -133,7 +140,7 @@ public class SoundManager : MonoBehaviour
             // vibrationButton.image.sprite = vibrationOnSprite;
             // ChangeButtonColor(vibrationButton.image, Color.gray, 0.85f);
             // ChangeButtonColor(vibrationButton.transform.GetChild(0).GetComponent<Image>(), Color.gray, 0.9f);
-          
+            vibrationOnToggleImage.active = false;
         }
 
        

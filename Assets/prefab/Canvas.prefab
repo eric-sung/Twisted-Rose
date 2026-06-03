@@ -2066,8 +2066,10 @@ MonoBehaviour:
   settingPanel: {fileID: 6682879134666614718}
   soundButton: {fileID: 7345395743135586562}
   soundOnSprite: {fileID: 0}
+  soundOnToggleImage: {fileID: 3661264114885961718}
   vibrationButton: {fileID: 5432404249499706703}
   vibrationOnSprite: {fileID: 0}
+  vibrationOnToggleImage: {fileID: 5626493960959774426}
   ReverseCount: {fileID: 5560471190757725356}
   NewPoleCount: {fileID: 1144793071640058301}
   ReverseButton: {fileID: 3617342924624191813}
@@ -2954,6 +2956,7 @@ GameObject:
   - component: {fileID: 1604685926816133628}
   - component: {fileID: 8797208194422831261}
   - component: {fileID: 8261268053520931455}
+  - component: {fileID: 680042790455710828}
   m_Layer: 0
   m_Name: Switch_On
   m_TagString: Untagged
@@ -3019,6 +3022,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &680042790455710828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3661264114885961718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AllowSwitchOff: 1
 --- !u!1 &3785485589922365773
 GameObject:
   m_ObjectHideFlags: 0
@@ -3958,6 +3974,7 @@ GameObject:
   - component: {fileID: 1280717637685751885}
   - component: {fileID: 8098307398213014503}
   - component: {fileID: 3003696654686703377}
+  - component: {fileID: 136241729107781541}
   m_Layer: 0
   m_Name: Switch_Off
   m_TagString: Untagged
@@ -4023,6 +4040,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &136241729107781541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4540901032943130448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AllowSwitchOff: 1
 --- !u!1 &4570690190445476481
 GameObject:
   m_ObjectHideFlags: 0
@@ -4646,6 +4676,7 @@ GameObject:
   - component: {fileID: 4308479697335280953}
   - component: {fileID: 9062547285329229377}
   - component: {fileID: 8882882492951428076}
+  - component: {fileID: 1788761700461407962}
   m_Layer: 0
   m_Name: Switch_On
   m_TagString: Untagged
@@ -4711,6 +4742,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1788761700461407962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5626493960959774426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AllowSwitchOff: 1
 --- !u!1 &5643051459675613027
 GameObject:
   m_ObjectHideFlags: 0
@@ -4941,9 +4985,9 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 3003696654686703377}
   toggleTransition: 1
-  graphic: {fileID: 0}
+  graphic: {fileID: 8882882492951428076}
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
@@ -4960,7 +5004,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 1
-  m_IsOn: 0
+  m_IsOn: 1
 --- !u!1 &5870582424353566701
 GameObject:
   m_ObjectHideFlags: 0
@@ -5473,6 +5517,7 @@ GameObject:
   - component: {fileID: 4966564898662847136}
   - component: {fileID: 4359566576005328942}
   - component: {fileID: 6015534830492929491}
+  - component: {fileID: 7577827047619027592}
   m_Layer: 0
   m_Name: Switch_Off
   m_TagString: Untagged
@@ -5538,6 +5583,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7577827047619027592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6647106344527437515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AllowSwitchOff: 1
 --- !u!1 &6682879134666614718
 GameObject:
   m_ObjectHideFlags: 0
@@ -6855,9 +6913,9 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
+  m_TargetGraphic: {fileID: 6015534830492929491}
   toggleTransition: 1
-  graphic: {fileID: 0}
+  graphic: {fileID: 8261268053520931455}
   m_Group: {fileID: 0}
   onValueChanged:
     m_PersistentCalls:
@@ -6874,7 +6932,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 1
-  m_IsOn: 0
+  m_IsOn: 1
 --- !u!1 &8928357347028610487
 GameObject:
   m_ObjectHideFlags: 0
