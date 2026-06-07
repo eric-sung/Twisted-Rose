@@ -262,11 +262,15 @@ public class PoleScript : MonoBehaviour
                 {
                     GameObject NextRing = Rings[i];
                     Ring_Movement NextRingColor = NextRing.GetComponent<Ring_Movement>();
-                    if (NextRingColor.Colour == lastRingColor.Colour)
+                    if (NextRingColor.Colour == lastRingColor.Colour&&(!(NextRingColor.BLACKRING==lastRingColor.BLACKRING)))
                     {
                         k++;
                         RingMovingList.Add(NextRing);
 
+                    }else if(NextRingColor.BLACKRING == lastRingColor.BLACKRING&&NextRingColor.SecondColourEnum == lastRingColor.SecondColourEnum)
+                    {
+                        k++;
+                        RingMovingList.Add(NextRing);
                     }
                     else
                     {
@@ -352,7 +356,13 @@ public class PoleScript : MonoBehaviour
                 {
                     Ring_Movement CommingRing = GameManager.instance.MovingRingList[0].GetComponent<Ring_Movement>();
 
-                    if (UpperRing.Colour == CommingRing.Colour)
+                    if (UpperRing.Colour == CommingRing.Colour && !(UpperRing.BLACKRING == CommingRing.BLACKRING))
+                    {
+                        numberOfPoleAvailable = PoleCount - FilledPoleCount;
+                        // Debug.Log("test--"+numberOfPoleAvailable);
+                        return numberOfPoleAvailable;
+                    }
+                    else if(UpperRing.BLACKRING == CommingRing.BLACKRING&&UpperRing.SecondColourEnum == CommingRing.SecondColourEnum)
                     {
                         numberOfPoleAvailable = PoleCount - FilledPoleCount;
                         // Debug.Log("test--"+numberOfPoleAvailable);
@@ -562,33 +572,38 @@ public class PoleScript : MonoBehaviour
     public void HideRings(GameObject Ring)
     {
 
-
-
         Ring_Movement ring_Movement = Ring.GetComponent<Ring_Movement>();
         ring_Movement.QuestainMark.SetActive(true);
+        ring_Movement.OriginalColour = ring_Movement.child.GetComponent<Renderer>().material;
         ring_Movement.child.GetComponent<Renderer>().material = black;
       
         var k = ring_Movement.Colour;
+        
         ring_Movement.Colour = ring_Movement.SecondColourEnum;
         ring_Movement.SecondColourEnum = k;
+       
         ring_Movement.BLACKRING = true;
     }
 
     public void RevealRings(GameObject Ring)
     {
-        
+        Debug.Log("RevealRings");
         Ring_Movement ring_Movement = Ring.GetComponent<Ring_Movement>();
         if(ring_Movement.BLACKRING)
         {
             ring_Movement.BLACKRING = false;
             ring_Movement.QuestainMark.SetActive(false);
-            Ring.transform.DOScale(0, .05f).SetEase(Ease.Linear).OnComplete(() => {
 
-                ring_Movement.child.GetComponent<Renderer>().material = ring_Movement.OriginalColour;
-                ring_Movement.Colour = ring_Movement.SecondColourEnum;
-                Ring.transform.DOScale(1, .05f).SetEase(Ease.Linear).OnComplete(() => { Ring.transform.DOKill(); });
+            ring_Movement.child.GetComponent<Renderer>().material = ring_Movement.OriginalColour;
+            ring_Movement.Colour = ring_Movement.SecondColourEnum;
 
-            });
+            // Ring.transform.DOScale(0, .05f).SetEase(Ease.Linear).OnComplete(() => {
+
+            //     ring_Movement.child.GetComponent<Renderer>().material = ring_Movement.OriginalColour;
+            //     ring_Movement.Colour = ring_Movement.OriginalColour;
+            //     Ring.transform.DOScale(1, .05f).SetEase(Ease.Linear).OnComplete(() => { Ring.transform.DOKill(); });
+
+            // });
         }
        
        
@@ -603,19 +618,25 @@ public class PoleScript : MonoBehaviour
 
         GameObject firstPole_ = TransferData.instance.stackList[index].firstPole;
         //GameManager.instance.MoovingStarted();
+        // Debug.Log("firstPole_: " + firstPole_.name);
 
         foreach (GameObject ring in RingsMoving)
         {
+            // Debug.Log("MoveRingsWithDelay: " + ring.name);
             Ring_Movement ringMovement = ring.GetComponent<Ring_Movement>();
 
             //ringMovement.MoovingPoles(Pole);
             StartCoroutine(ringMovement.MoveRings(this.gameObject, firstPole_));
 
             PoleScript FirstPoleScript = firstPole_.gameObject.GetComponent<PoleScript>();
-
-            if (FirstPoleScript.Rings.Count > 0 && hiidenRings)
+            // Debug.Log("FirstPoleScript: " + FirstPoleScript.name);
+            // Debug.Log("FirstPoleScript.Rings.Count: " + FirstPoleScript.Rings.Count);
+            // if (FirstPoleScript.Rings.Count > 0 && hiidenRings)
+            if(hiidenRings)
             {
-                FirstPoleScript.RevealRings(FirstPoleScript.Rings[FirstPoleScript.Rings.Count - 1]);
+                // Debug.Log("RevealRings: " + FirstPoleScript.Rings[FirstPoleScript.Rings.Count - 1].name);
+                // FirstPoleScript.RevealRings(FirstPoleScript.Rings[FirstPoleScript.Rings.Count - 1]);
+                RevealRings(ring);
             }
 
 

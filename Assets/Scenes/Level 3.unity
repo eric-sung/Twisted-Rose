@@ -2148,6 +2148,11 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 717388118}
+    - target: {fileID: 3661264114885961718, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3747744212278776275, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
       propertyPath: m_LocalPosition.y
@@ -2208,6 +2213,11 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 717388118}
+    - target: {fileID: 5626493960959774426, guid: b39b1144b70204e449f5027bd4204964,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6130186734380147985, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
