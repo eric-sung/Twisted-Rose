@@ -1958,7 +1958,7 @@ MonoBehaviour:
   Confetti: {fileID: 704262013}
   Training: 0
   FinishedPoleList: []
-  hiidenRings: 1
+  hiidenRings: 0
   Upward: 0
 --- !u!4 &692320626
 Transform:
@@ -2151,7 +2151,7 @@ PrefabInstance:
     - target: {fileID: 3661264114885961718, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3747744212278776275, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
@@ -2216,7 +2216,7 @@ PrefabInstance:
     - target: {fileID: 5626493960959774426, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6130186734380147985, guid: b39b1144b70204e449f5027bd4204964,
         type: 3}
