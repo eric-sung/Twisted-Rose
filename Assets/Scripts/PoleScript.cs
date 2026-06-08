@@ -262,15 +262,17 @@ public class PoleScript : MonoBehaviour
                 {
                     GameObject NextRing = Rings[i];
                     Ring_Movement NextRingColor = NextRing.GetComponent<Ring_Movement>();
-                    if (NextRingColor.Colour == lastRingColor.Colour&&(!(NextRingColor.BLACKRING==lastRingColor.BLACKRING)))
+                    if (NextRingColor.Colour == lastRingColor.Colour&&(!(NextRingColor.BLACKRING==true&&lastRingColor.BLACKRING==true)))
                     {
                         k++;
                         RingMovingList.Add(NextRing);
+                        Debug.Log("normal checked");
 
-                    }else if(NextRingColor.BLACKRING == lastRingColor.BLACKRING&&NextRingColor.SecondColourEnum == lastRingColor.SecondColourEnum)
+                    }else if((NextRingColor.BLACKRING==true && lastRingColor.BLACKRING==true)&&NextRingColor.SecondColourEnum == lastRingColor.SecondColourEnum)
                     {
                         k++;
                         RingMovingList.Add(NextRing);
+                        Debug.Log("black checked");
                     }
                     else
                     {
@@ -356,13 +358,13 @@ public class PoleScript : MonoBehaviour
                 {
                     Ring_Movement CommingRing = GameManager.instance.MovingRingList[0].GetComponent<Ring_Movement>();
 
-                    if (UpperRing.Colour == CommingRing.Colour && !(UpperRing.BLACKRING == CommingRing.BLACKRING))
+                    if (UpperRing.Colour == CommingRing.Colour && !(UpperRing.BLACKRING==true && CommingRing.BLACKRING==true))
                     {
                         numberOfPoleAvailable = PoleCount - FilledPoleCount;
                         // Debug.Log("test--"+numberOfPoleAvailable);
                         return numberOfPoleAvailable;
                     }
-                    else if(UpperRing.BLACKRING == CommingRing.BLACKRING&&UpperRing.SecondColourEnum == CommingRing.SecondColourEnum)
+                    else if((UpperRing.BLACKRING==true && CommingRing.BLACKRING==true)&&UpperRing.SecondColourEnum == CommingRing.SecondColourEnum)
                     {
                         numberOfPoleAvailable = PoleCount - FilledPoleCount;
                         // Debug.Log("test--"+numberOfPoleAvailable);
@@ -583,6 +585,7 @@ public class PoleScript : MonoBehaviour
         ring_Movement.SecondColourEnum = k;
        
         ring_Movement.BLACKRING = true;
+        Debug.Log("hideend rings error");
     }
 
     public void RevealRings(GameObject Ring)

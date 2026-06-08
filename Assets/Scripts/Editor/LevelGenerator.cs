@@ -244,6 +244,7 @@ namespace LevelCreator
                         if (config.useHiddenRings && ringConfig.isHidden)
                         {
                             ringMovement.BLACKRING = true;
+                            Debug.Log("screw blacked");
                             // 激活问号标记
                             if (ringMovement.QuestainMark != null)
                             {
