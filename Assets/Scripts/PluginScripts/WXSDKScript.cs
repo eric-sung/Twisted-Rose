@@ -36,9 +36,13 @@ public class WXSDKScript : MonoBehaviour
 
     public void ShareGrouop(string levelName)
     {
-        WX.CallJSFunction("wx", "shareAppMessageToGroup", new ShareAppMessageToGroupOption
-        {
-            title = "实在过不去这关了，快来帮我",
+        // WX.CallJSFunction("wx", "shareAppMessageToGroup", new ShareAppMessageToGroupOption
+        // {
+        //     title = "实在过不去这关了，快来帮我",
+        // });
+        WX.shareAppMessageToGroup(new ShareAppMessageToGroupOption{
+            title = "我太难了～～这关实在是过不去了，快来帮帮我",
+            imageUrl = "https://example.com/image.png",
         });
     }
 }
