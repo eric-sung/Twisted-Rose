@@ -40,16 +40,16 @@ public class WXSDKScript : MonoBehaviour
         // {
         //     title = "实在过不去这关了，快来帮我",
         // });
-        WX.shareAppMessageToGroup(new ShareAppMessageToGroupOption{
+        WX.ShareAppMessage(new ShareAppMessageOption{
             title = "我太难了～～这关实在是过不去了，快来帮帮我",
             imageUrl = "https://example.com/image.png",
         });
     }
 }
 
-public class ShareAppMessageToGroupOption
-{
-    public string title;
-    public string path;
-    public string imageUrl;
-}
+// public class ShareAppMessageOption
+// {
+//     public string title;
+//     public string path;
+//     public string imageUrl;
+// }
