@@ -148,7 +148,7 @@ public class GameManager : MonoBehaviour
             // WaveAnimation();
             WaveLevelAnimation();
 
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(1f);
             WinningCanvas.SetActive(true);
             Vibration.Vibrate(30);
         }
